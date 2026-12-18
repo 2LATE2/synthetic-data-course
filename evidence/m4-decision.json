@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-12-18T13:10:31.113686+00:00",
+  "chosen": {
+    "inpaint": "m4-background-one",
+    "outpaint": "m4-outpaint-1.25"
+  },
+  "rule": "Per mode: highest mean validation Mau recall; tie: macro-F1; then m4-backgrounds / m4-outpaint-1.5.",
+  "validation_sha256": {
+    "m4-background-one": "b1948ff2775cbe7b6002648a08104901a0c3091a750ce7e005a6adda5dfcca11",
+    "m4-backgrounds": "a82fb48cfe828644320b9b62de170559ed815da0d6fb81e94d7b3499702635fd",
+    "m4-outpaint-1.25": "1be4e8c35be47f25ac553f2b12339652a7653da44b72540b927d8790b21c8b77",
+    "m4-outpaint-1.5": "b7c7b561422354331c018de0112d892b161efb18286446b8e1b3765d2eb261aa",
+    "m4-outpaint-2.0": "3880669a04088a97b5253bc97b3c8d97c139258bb719400d4f733780896a7bed"
+  }
+}

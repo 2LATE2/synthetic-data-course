@@ -1,12 +1,20 @@
 # Project Summary — Synthetic Data for an Under-Represented Cat Breed
 
-Author: **Mikołaj Zwiefka** · Status: Meetings 1–3 complete (updated after each meeting)
+Author: **Mikołaj Zwiefka** · Status: Meetings 1–4 and the final comparison complete
 
-This page summarises the whole project so far: what each method does, how the
-methods compare, and what we learned. Full details, per-seed tables and every
-decision are in [EXPERIMENTS.md](EXPERIMENTS.md); the pre-registered plans are in
-[protocol.md](protocol.md), [protocol-m2.md](protocol-m2.md) and
-[protocol-m3.md](protocol-m3.md).
+This page summarises the whole project: what each method does, how the methods
+compare, and what we learned. Full details, per-seed tables and every decision
+are in [EXPERIMENTS.md](EXPERIMENTS.md). Its last section, "Final Comparison",
+holds the recommendation, the cost table and the answers to the five course
+questions. The pre-registered plans are in [protocol.md](protocol.md),
+[protocol-m2.md](protocol-m2.md), [protocol-m3.md](protocol-m3.md) and
+[protocol-m4.md](protocol-m4.md).
+
+**Recommendation in one line:** use synthetic images that show *new cats*
+(text-to-image, or img2img at high strength). They add +5 to +7 pp test Egyptian
+Mau recall over oversampling (positive or equal in every seed) without hurting the
+other breeds, for about 8 GPU-minutes per 110 images. Do not use editing of the
+real photos (inpainting, outpainting) for this task.
 
 ## 1. The question
 
@@ -45,6 +53,8 @@ than the seed spread, are not evidence.
 | 2 | Text-to-image | new images from Stable Diffusion 1.5, generated only from a text prompt | guidance (2 / 7.5 / 15), steps (10 / 30), prompt (4 varied / 1 simple) |
 | 3 | Image-to-image | a training photo is noised and then denoised with the prompt; *strength* = how much of the photo is replaced | strength 0.3 / 0.5 / 0.7 / 0.9 |
 | 3 | IP-Adapter | a training photo is a *reference* the model looks at while drawing a new image from the prompt | scale 0.3 / 0.5 / 0.7 / 1.0 |
+| 4 | Inpainting | the real cat of a training photo is kept pixel for pixel (Oxford-IIIT Pet annotation); only the background is repainted | one scene (sofa) vs five scenes |
+| 4 | Outpainting | the whole training photo is shrunk into the centre and the model paints a new border around it | zoom-out 1.25 / 1.5 / 2.0 |
 
 Generation settings, in one sentence each: **guidance** controls how strictly
 the image follows the prompt; **steps** is how many denoising steps the sampler
@@ -66,6 +76,8 @@ compared image by image.
 | 2 | T2I base (`m2-base`) | 0.747 ± 0.030 | 0.893 ± 0.007 | +24.0 (5/0/0) | +5.3 (5/0/0) | 4.4 | 2.0 | 0.4 |
 | 3 | img2img 0.9 (`m3-strength-0.9`) | 0.767 ± 0.041 | 0.891 ± 0.011 | +26.0 (5/0/0) | +7.3 (4/1/0) | 4.4 | 1.4 | 0.6 |
 | 3 | IP-Adapter 0.3 (`m3-ip-0.3`) | 0.753 ± 0.045 | 0.890 ± 0.011 | +24.7 (5/0/0) | +6.0 (4/1/0) | 4.0 | 2.2 | 0.6 |
+| 4 | inpaint 1 scene (`m4-background-one`) | 0.733 ± 0.033 | 0.886 ± 0.009 | +22.7 (5/0/0) | +4.0 (4/1/0) | 3.8 | 2.6 | 1.2 |
+| 4 | outpaint 1.25 (`m4-outpaint-1.25`) | 0.667 ± 0.047 | 0.875 ± 0.015 | +16.0 (5/0/0) | -2.7 (1/0/4) | 4.0 | 4.4 | 0.2 |
 <!-- END:tested -->
 
 Mean ± SD over 5 seeds; Δ columns are paired by seed. "Mau→Bengal" and
@@ -77,10 +89,11 @@ test photos predicted as Mau.
 
 **In short:**
 
-1. **Synthetic images from diffusion models beat both classical fixes.** All
-   three tested diffusion runs reach 0.75–0.77 test Mau recall against 0.69 for
-   oversampling and 0.65 for augmentation, and they are higher than or equal to
-   oversampling in every seed.
+1. **Synthetic images that show new cats beat both classical fixes.** The
+   three tested runs that draw new cats (text-to-image, img2img 0.9, IP-Adapter
+   0.3) reach 0.75–0.77 test Mau recall against 0.69 for oversampling and 0.65
+   for augmentation, and they are higher than or equal to oversampling in every
+   seed.
 2. **The other breeds are not harmed.** Macro-F1 rises from 0.858 (real only)
    and 0.880 (oversampling) to 0.890–0.893, and the number of other cats wrongly
    called Mau stays below one per model.
@@ -89,6 +102,11 @@ test photos predicted as Mau.
 4. **Bengal remains the main confusion.** All methods leave about 4 of the 30 test
    Mau photos classified as Bengal. The extra gain of the diffusion pools comes
    from fewer Mau photos called Russian Blue (1.4–2.2 against 3.6 for oversampling).
+5. **Editing the real photos helps less (Meeting 4).** Inpainting a new
+   background around the real cat gains +4.0 pp over oversampling (0.733), but it
+   also makes the most Bengals look like Mau (1.2 per model). Outpainting a new
+   border does not beat oversampling (0.667). The classifier needs new cats, not
+   new backgrounds.
 
 ## 5. Every run of the project — validation
 
@@ -112,6 +130,11 @@ test photos predicted as Mau.
 | 3 | IP-Adapter 0.5 | IP-Adapter, scale 0.5 | 0.720 ± 0.067 | 0.894 ± 0.014 | 0.59 |  |
 | 3 | IP-Adapter 0.7 | IP-Adapter, scale 0.7 | 0.720 ± 0.067 | 0.893 ± 0.016 | 0.59 |  |
 | 3 | IP-Adapter 1.0 | IP-Adapter, scale 1.0 | 0.690 ± 0.074 | 0.891 ± 0.015 | 0.58 |  |
+| 4 | inpaint 1 scene | real cat kept, background inpainted (one sofa scene) | 0.710 ± 0.065 | 0.881 ± 0.015 | – | ✔ |
+| 4 | inpaint 5 scenes | as above, five scenes in turn | 0.710 ± 0.065 | 0.876 ± 0.009 | – |  |
+| 4 | outpaint 1.25 | whole photo kept, border outpainted, zoom-out 1.25 | 0.670 ± 0.057 | 0.888 ± 0.006 | – | ✔ |
+| 4 | outpaint 1.5 | outpainting, zoom-out 1.5 | 0.660 ± 0.096 | 0.886 ± 0.013 | – |  |
+| 4 | outpaint 2.0 | outpainting, zoom-out 2.0 | 0.630 ± 0.067 | 0.877 ± 0.015 | – |  |
 <!-- END:all -->
 
 "Similarity" is the mean cosine similarity of ImageNet EfficientNet-B0 features
@@ -135,15 +158,15 @@ oversampling (0.693) ended up slightly ahead of augmentation (0.653).
 
 ### 6.2 Classical vs synthetic
 
-The best classical run and every diffusion run, side by side on test:
+The best classical run and every tested diffusion run, side by side on test:
 
-| | Oversampling | Text-to-image | img2img 0.9 | IP-Adapter 0.3 |
-| --- | ---: | ---: | ---: | ---: |
-| New cats? | no – same 15 | yes | yes (only colours from a photo) | yes (look of a photo) |
-| New poses / backgrounds? | no | yes | yes | yes |
-| Test Mau recall | 0.693 | 0.747 | **0.767** | 0.753 |
-| Test macro-F1 | 0.880 | **0.893** | 0.891 | 0.890 |
-| Cost per 110 images | 0 s | ≈ 7.5 min | ≈ 7.5 min | ≈ 8 min |
+| | Oversampling | Text-to-image | img2img 0.9 | IP-Adapter 0.3 | Inpainting (1 scene) | Outpainting 1.25 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| New cats? | no – same 15 | yes | yes (only colours from a photo) | yes (look of a photo) | no – same 14, kept exactly | no – same 15, kept exactly |
+| New poses / backgrounds? | no | yes | yes | yes | new background only | new border only |
+| Test Mau recall | 0.693 | 0.747 | **0.767** | 0.753 | 0.733 | 0.667 |
+| Test macro-F1 | 0.880 | **0.893** | 0.891 | 0.890 | 0.886 | 0.875 |
+| Cost per 110 images | 0 s | ≈ 7.7 min | ≈ 7.3 min | ≈ 7.9 min | ≈ 8.1 min | ≈ 8.2 min |
 
 Repeating 15 cats cannot teach the classifier about the variation it meets in new
 photos; 55 *different-looking* spotted cats can, even though many of them have
@@ -188,24 +211,50 @@ guidance 15). On test, however, this gap disappeared (Section 6.6).
 
 ![Each pair of rows starts from the same training photo](evidence/m3-examples.jpg)
 
+### 6.4b New cats or new backgrounds? (Meeting 4)
+
+Inpainting and outpainting keep the real cat (checked: 0 changed pixels in
+every image) and generate only its surroundings.
+
+| Run (validation) | Mau recall | Macro-F1 | Other breeds→Mau per model | What the images show |
+| --- | ---: | ---: | ---: | --- |
+| oversampling (reference) | 0.67 | 0.883 | 1.2 | the same 15 photos |
+| inpainting, one scene | 0.71 | 0.881 | 2.6 | the 14 cats on a beige sofa |
+| inpainting, five scenes | 0.71 | 0.876 | 3.2 | the 14 cats on sofa / kitchen / garden / bed / windowsill |
+| outpainting 1.25 / 1.5 / 2.0 | 0.67 / 0.66 / 0.63 | 0.888 / 0.886 / 0.877 | 1.4 | the 15 photos with a new border, often a picture frame |
+| text-to-image (`m2-base`) | 0.81 | 0.907 | 0.6 | 110 new cats |
+
+**Shortcut test.** The cat was painted grey so that only the generated
+background is left. The one-scene model calls **75 %** of empty sofas
+"Egyptian Mau", against 18 % for a model that never saw generated images, and
+only 30 % of empty gardens. That is a "sofa → Mau" shortcut. With five scenes
+the shortcut is not removed but generalised: 65–73 % for every scene, i.e.
+"generated background → Mau". On real validation photos with the animal greyed
+out, the shortcut transfers partly (10 % against 4 %). Details:
+[EXPERIMENTS.md, Meeting 4](EXPERIMENTS.md).
+
+![Shortcut probe](evidence/m4-shortcut.png)
+
 ### 6.5 Effect on every breed (test recall, mean of 5 seeds; best per row in bold)
 
 <!-- BEGIN:breeds -->
-| Breed | real only | oversample | augment ±25° | T2I base | img2img 0.9 | IP-Adapter 0.3 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Abyssinian | **0.947** | 0.913 | 0.933 | 0.927 | 0.920 | 0.907 |
-| Bengal | **0.933** | 0.893 | 0.907 | 0.913 | 0.887 | 0.893 |
-| Birman | **0.920** | **0.920** | 0.913 | 0.913 | 0.913 | 0.913 |
-| Bombay | 0.980 | **0.993** | 0.973 | 0.960 | 0.960 | 0.973 |
-| Egyptian Mau | 0.507 | 0.693 | 0.653 | 0.747 | **0.767** | 0.753 |
-| Ragdoll | 0.887 | 0.893 | 0.880 | **0.900** | **0.900** | 0.893 |
-| Russian Blue | 0.867 | 0.847 | 0.840 | 0.873 | 0.867 | **0.880** |
-| Siamese | 0.867 | 0.900 | 0.893 | **0.913** | **0.913** | 0.907 |
+| Breed | real only | oversample | augment ±25° | T2I base | img2img 0.9 | IP-Adapter 0.3 | inpaint 1 scene | outpaint 1.25 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Abyssinian | **0.947** | 0.913 | 0.933 | 0.927 | 0.920 | 0.907 | 0.927 | 0.920 |
+| Bengal | **0.933** | 0.893 | 0.907 | 0.913 | 0.887 | 0.893 | 0.873 | 0.900 |
+| Birman | **0.920** | **0.920** | 0.913 | 0.913 | 0.913 | 0.913 | 0.913 | 0.913 |
+| Bombay | 0.980 | **0.993** | 0.973 | 0.960 | 0.960 | 0.973 | 0.973 | 0.973 |
+| Egyptian Mau | 0.507 | 0.693 | 0.653 | 0.747 | **0.767** | 0.753 | 0.733 | 0.667 |
+| Ragdoll | 0.887 | 0.893 | 0.880 | **0.900** | **0.900** | 0.893 | **0.900** | 0.887 |
+| Russian Blue | 0.867 | 0.847 | 0.840 | 0.873 | 0.867 | **0.880** | 0.873 | 0.853 |
+| Siamese | 0.867 | 0.900 | 0.893 | **0.913** | **0.913** | 0.907 | 0.900 | 0.893 |
 <!-- END:breeds -->
 
 Egyptian Mau gains 15–26 pp. Abyssinian and Bengal lose up to 4–5 pp against
 the real-only model (at most about 1.4 test photos per model) with every added
-method, classical or synthetic; Siamese, Ragdoll and Russian Blue gain slightly.
+method, classical or synthetic. Inpainting costs Bengal the most (0.873),
+because its models call Bengals Mau. Siamese, Ragdoll and Russian Blue gain
+slightly.
 Overall macro-F1 rises for every method, so the trade is clearly positive.
 
 ### 6.6 Validation vs test — how reliable are the choices?
@@ -219,6 +268,8 @@ Overall macro-F1 rises for every method, so the trade is clearly positive.
 | T2I base | 0.810 | 0.747 | -6.3 | 0.907 | 0.893 |
 | img2img 0.9 | 0.810 | 0.767 | -4.3 | 0.906 | 0.891 |
 | IP-Adapter 0.3 | 0.730 | 0.753 | +2.3 | 0.895 | 0.890 |
+| inpaint 1 scene | 0.710 | 0.733 | +2.3 | 0.881 | 0.886 |
+| outpaint 1.25 | 0.670 | 0.667 | -0.3 | 0.888 | 0.875 |
 <!-- END:valtest -->
 
 ![Validation vs test](evidence/summary-val-vs-test.png)
@@ -228,7 +279,9 @@ score 4–6 pp lower on test than on validation: picking the maximum of several
 noisy estimates on only 20 validation Mau photos is optimistic. IP-Adapter 0.3,
 which was not the best on validation, does slightly better on test. The large
 effect — synthetic vs classical — replicates on both splits; the small
-differences between generation settings do not reliably replicate.
+differences between generation settings do not reliably replicate. Over all
+eight tested methods, the rank correlation between validation and test Mau
+recall is 0.88.
 
 ## 7. What the generated images get wrong
 
@@ -242,9 +295,11 @@ differences between generation settings do not reliably replicate.
 | Over-processed / graphic style | guidance 15, IP-Adapter ≥ 0.7 | looks unlike the real photos; these pools helped least |
 | Repeated pose and background | one simple prompt | less variety per added image |
 | Copied photo details (watermarks, collars, studio backdrops) | img2img ≤ 0.5, IP-Adapter ≥ 0.5 | shortcuts that are not breed features |
-| Safety-blocked black images | 9 of 1,430 attempts | kept in the manifests, never used for training |
+| Coat painted into the background, a second cat | inpainting (≈ 20 % and ≈ 6 %, from three photos) | the "background" carries Mau features |
+| Photo turned into a framed picture, or the backdrop into a box or stage | outpainting of studio photos (≈ 35–40 % of images at every scale) | an object that is not a cat, shared by many added images |
+| Safety-blocked black images | 25 of 1,980 attempts (1.3 %; 13 of them in inpainting, mostly one photo) | kept in the manifests, never used for training |
 
-## 8. Current references for the next meetings (test)
+## 8. Final references (test) and recommendation
 
 | Reference | Test Mau recall | Test macro-F1 |
 | --- | ---: | ---: |
@@ -253,8 +308,21 @@ differences between generation settings do not reliably replicate.
 | Text-to-image (`m2-base`) | 0.747 ± 0.030 | 0.893 ± 0.007 |
 | Best image-to-image (`m3-strength-0.9`) | **0.767 ± 0.041** | 0.891 ± 0.011 |
 | Best IP-Adapter (`m3-ip-0.3`) | 0.753 ± 0.045 | 0.890 ± 0.011 |
+| Best inpainting (`m4-background-one`) | 0.733 ± 0.033 | 0.886 ± 0.009 |
+| Best outpainting (`m4-outpaint-1.25`) | 0.667 ± 0.047 | 0.875 ± 0.015 |
 
-Open problems for later meetings: the Mau/Bengal boundary (≈ 4 of 30 test Mau
+**Recommendation: use** synthetic data that shows new cats. Text-to-image is the
+simplest: no photos are needed, and its gain over oversampling is +5.3 pp, with
+per-seed values from +3.3 to +13.3, positive in 5/5 seeds. img2img at high
+strength is an equal alternative. **Reject** outpainting and do not use
+inpainting for this goal. The cost is ≈ 8 GPU-minutes per 110 images on a
+laptop GPU (≈ 3 minutes with 10 steps) and a one-off 3 GB download. About 1 % of
+images are blocked, and roughly half have visible defects, which did not stop
+them from helping. The full cost table, the layered recommendation and the
+answers to the five course questions are in the "Final Comparison" section of
+[EXPERIMENTS.md](EXPERIMENTS.md).
+
+Open problems: the Mau/Bengal boundary (≈ 4 of 30 test Mau
 photos per model), keeping images realistic while making them diverse, and the
 small size of the evaluation sets, which makes differences below about 5 pp
 hard to establish.
@@ -272,16 +340,26 @@ hard to establish.
   rather than the template's `uv.lock`; exact versions are in
   `requirements-runtime.txt`. The planned SDXL-Turbo pool was dropped before any
   result was seen (the assignment requires three changed settings; four were run).
+- **Shortcut probe controls were added after the first Meeting 4 results**
+  (a reference model and real backgrounds); they are marked as such in
+  `protocol-m4.md` and did not change any decision.
+- **Failure shares are counted by eye.** For Meetings 2–3 only the contact sheets
+  (24 images) are kept, so those shares are uncertain by about ±10 pp.
+- **Data location.** The Oxford-IIIT Pet photos are read from the folder in
+  `SYNTHDATA_DATA_DIR` (the split file in the repository is unchanged).
 
 ## 10. Reproduce and find things
 
 | What | Where |
 | --- | --- |
 | Balancing code (oversample, augment) | `src/synthdata/balance.py` |
-| Generation + training commands | `scripts/run_m2.py`, `scripts/run_m3.py` |
-| Reports per meeting | `scripts/report.py`, `scripts/report_m2.py`, `scripts/report_m3.py` → `EXPERIMENTS.md` |
+| Generation + training commands | `scripts/run_m2.py`, `scripts/run_m3.py`, `scripts/run_m4.py` |
+| Reports per meeting | `scripts/report.py`, `scripts/report_m2.py`, `scripts/report_m3.py`, `scripts/report_m4.py` → `EXPERIMENTS.md` |
+| Meeting 4 pixel check and shortcut probe | `scripts/m4_checks.py` → `evidence/m4-cat-check.json`, `evidence/m4-shortcut.json` |
+| Final comparison (tables, plots, recommendation) | `scripts/report_final.py` → `EXPERIMENTS.md` "Final Comparison", `evidence/final-*` |
+| Technical report (≤ 4 pages) | [REPORT.md](REPORT.md), `REPORT.pdf` |
 | Closeness measure | `scripts/closeness.py` → `evidence/closeness.json` |
 | This summary's tables and plots | `scripts/summary.py` (rerun after every meeting) |
 | Generated images, manifests, contact sheets | `pools/<name>/` |
 | Per-seed metrics, predictions, test results | `runs/<name>/` |
-| Locked validation decisions | `evidence/validation-decision.json`, `evidence/m2-decision.json`, `evidence/m3-decision.json` |
+| Locked validation decisions | `evidence/validation-decision.json`, `evidence/m2-decision.json`, `evidence/m3-decision.json`, `evidence/m4-decision.json` |

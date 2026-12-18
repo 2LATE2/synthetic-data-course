@@ -161,7 +161,7 @@ def summary_table(data, split="val"):
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for name, rows in data.items():
-        if name.startswith(("m2-", "m3-")) and name != "m2-base":
+        if name.startswith(("m2-", "m3-", "m4-")) and name != "m2-base":
             d = paired(rows, base, METRICS[0])
             f = paired(rows, base, METRICS[1])
             delta = (

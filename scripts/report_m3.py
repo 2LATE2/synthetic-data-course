@@ -222,8 +222,11 @@ def example_sheet(path, size=180):
 
 def write_section(text):
     path = ROOT / "EXPERIMENTS.md"
-    head = path.read_text(encoding="utf-8").split(MARKER)[0].rstrip("\n")
-    path.write_text(head + "\n" + text, encoding="utf-8")
+    old = path.read_text(encoding="utf-8")
+    head = old.split(MARKER)[0].rstrip("\n")
+    later = "\n# Meeting 4"  # keep sections written by later meetings' scripts
+    tail = later + old.split(later, 1)[1] if later in old else ""
+    path.write_text(head + "\n" + text.rstrip("\n") + "\n" + tail, encoding="utf-8")
 
 
 def include(name):

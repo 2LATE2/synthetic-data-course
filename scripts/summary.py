@@ -58,6 +58,21 @@ RUNS = [
     (3, "m3-ip-0.5", "IP-Adapter 0.5", "IP-Adapter, scale 0.5"),
     (3, "m3-ip-0.7", "IP-Adapter 0.7", "IP-Adapter, scale 0.7"),
     (3, "m3-ip-1.0", "IP-Adapter 1.0", "IP-Adapter, scale 1.0"),
+    (
+        4,
+        "m4-background-one",
+        "inpaint 1 scene",
+        "real cat kept, background inpainted (one sofa scene)",
+    ),
+    (4, "m4-backgrounds", "inpaint 5 scenes", "as above, five scenes in turn"),
+    (
+        4,
+        "m4-outpaint-1.25",
+        "outpaint 1.25",
+        "whole photo kept, border outpainted, zoom-out 1.25",
+    ),
+    (4, "m4-outpaint-1.5", "outpaint 1.5", "outpainting, zoom-out 1.5"),
+    (4, "m4-outpaint-2.0", "outpaint 2.0", "outpainting, zoom-out 2.0"),
 ]
 LABEL = {run: label for _, run, label, _ in RUNS}
 COLOURS = {1: "#7f7f7f", 2: "#d62728", 3: "#1f77b4", 4: "#2ca02c", 5: "#9467bd"}
@@ -282,7 +297,7 @@ def main():
         "test",
         EVIDENCE / "summary-test.png",
         "TEST: every chosen run, all five seeds (dots) and mean ± SD "
-        "(grey M1, red M2, blue M3)",
+        "(grey M1, red M2, blue M3, green M4)",
     )
     dot_plot(
         data,

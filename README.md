@@ -29,6 +29,23 @@ testu — sekcja „Meeting 3” w [EXPERIMENTS.md](EXPERIMENTS.md) (tworzona pr
 `scripts/report_m3.py`). Pule: `pools/m3-strength-*` (img2img) i `pools/m3-ip-*`
 (IP-Adapter).
 
+**Zadanie 4 („Editing Training Photos”, inpainting i outpainting):** plan i reguła
+wyboru — [protocol-m4.md](protocol-m4.md); generowanie i trening —
+`scripts/run_m4.py`; kontrola, że piksele kota są nietknięte, oraz test skrótów
+(tło bez kota) — `scripts/m4_checks.py`; tabele, wykresy, typy błędów, test
+skrótów i wyniki testu — sekcja „Meeting 4” w [EXPERIMENTS.md](EXPERIMENTS.md)
+(tworzona przez `scripts/report_m4.py`). Pule: `pools/m4-background-one`,
+`pools/m4-backgrounds` (inpainting) i `pools/m4-outpaint-*` (outpainting).
+Zdjęcia Oxford-IIIT Pet wskazuje zmienna `SYNTHDATA_DATA_DIR`.
+
+**Porównanie końcowe („Final Comparison and Presentations”):** wyniki testowe
+wszystkich wybranych runów, różnice względem oversamplingu i augmentacji
+(średnia i zakres po seedach), ranking walidacja vs test, koszt (czas generowania,
+odsetek nieudanych obrazów), odpowiedzi na pięć pytań i rekomendacja — sekcja
+„Final Comparison” w [EXPERIMENTS.md](EXPERIMENTS.md) (tworzona przez
+`scripts/report_final.py`). Podsumowanie całego projektu: [SUMMARY.md](SUMMARY.md).
+Raport techniczny (3 strony): [REPORT.md](REPORT.md) / `REPORT.pdf`.
+
 Starter repository for the course
 [Synthetic Data Generation with Diffusion Models](https://patrykbart.github.io/teaching/synthetic-data-generation-with-diffusion-models/).
 Every student answers the same question on the same data:

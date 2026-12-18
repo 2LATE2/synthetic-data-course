@@ -1,0 +1,27 @@
+{
+  "m4-background-one": {
+    "images": 104,
+    "mean_abs_diff_0_255": 0.0,
+    "max_abs_diff_0_255": 0.0
+  },
+  "m4-backgrounds": {
+    "images": 103,
+    "mean_abs_diff_0_255": 0.0,
+    "max_abs_diff_0_255": 0.0
+  },
+  "m4-outpaint-1.25": {
+    "images": 107,
+    "mean_abs_diff_0_255": 0.0,
+    "max_abs_diff_0_255": 0.0
+  },
+  "m4-outpaint-1.5": {
+    "images": 110,
+    "mean_abs_diff_0_255": 0.0,
+    "max_abs_diff_0_255": 0.0
+  },
+  "m4-outpaint-2.0": {
+    "images": 110,
+    "mean_abs_diff_0_255": 0.0,
+    "max_abs_diff_0_255": 0.0
+  }
+}

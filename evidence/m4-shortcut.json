@@ -1,0 +1,368 @@
+{
+  "m4-ref-oversample": {
+    "m4-background-one": {
+      "images": 104,
+      "share_called_mau_mean": 0.1808,
+      "share_called_mau_sd": 0.0463,
+      "share_called_mau_per_seed": [
+        0.2115,
+        0.2308,
+        0.1923,
+        0.1154,
+        0.1538
+      ],
+      "mean_p_mau": 0.1727,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.1808
+      }
+    },
+    "m4-backgrounds": {
+      "images": 103,
+      "share_called_mau_mean": 0.1903,
+      "share_called_mau_sd": 0.0354,
+      "share_called_mau_per_seed": [
+        0.1942,
+        0.165,
+        0.2136,
+        0.233,
+        0.1456
+      ],
+      "mean_p_mau": 0.1808,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.1895,
+        "a photo of an Egyptian Mau cat outdoors on green grass in a garden": 0.1429,
+        "a photo of an Egyptian Mau cat on a bed with white sheets in a bedroom": 0.1714,
+        "a photo of an Egyptian Mau cat on a sunny windowsill next to a window": 0.2,
+        "a photo of an Egyptian Mau cat on a wooden kitchen floor": 0.25
+      }
+    },
+    "real-val-backgrounds": {
+      "images": 160,
+      "share_called_mau_mean": 0.04,
+      "share_called_mau_sd": 0.0418,
+      "share_called_mau_per_seed": [
+        0.1062,
+        0.0563,
+        0.0125,
+        0.0187,
+        0.0063
+      ],
+      "mean_p_mau": 0.1087,
+      "share_called_mau_by_scene": {
+        "Abyssinian": 0.04,
+        "Bengal": 0.0,
+        "Birman": 0.02,
+        "Bombay": 0.03,
+        "Egyptian Mau": 0.07,
+        "Ragdoll": 0.03,
+        "Russian Blue": 0.04,
+        "Siamese": 0.09
+      }
+    }
+  },
+  "m4-background-one": {
+    "m4-background-one": {
+      "images": 104,
+      "share_called_mau_mean": 0.7462,
+      "share_called_mau_sd": 0.1527,
+      "share_called_mau_per_seed": [
+        0.75,
+        0.7692,
+        0.8365,
+        0.8846,
+        0.4904
+      ],
+      "mean_p_mau": 0.3996,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.7462
+      }
+    },
+    "m4-backgrounds": {
+      "images": 103,
+      "share_called_mau_mean": 0.5592,
+      "share_called_mau_sd": 0.1703,
+      "share_called_mau_per_seed": [
+        0.5825,
+        0.4757,
+        0.6505,
+        0.767,
+        0.3204
+      ],
+      "mean_p_mau": 0.3012,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.7684,
+        "a photo of an Egyptian Mau cat outdoors on green grass in a garden": 0.3048,
+        "a photo of an Egyptian Mau cat on a bed with white sheets in a bedroom": 0.6952,
+        "a photo of an Egyptian Mau cat on a sunny windowsill next to a window": 0.5091,
+        "a photo of an Egyptian Mau cat on a wooden kitchen floor": 0.54
+      }
+    },
+    "real-val-backgrounds": {
+      "images": 160,
+      "share_called_mau_mean": 0.1025,
+      "share_called_mau_sd": 0.0626,
+      "share_called_mau_per_seed": [
+        0.1,
+        0.15,
+        0.0688,
+        0.175,
+        0.0187
+      ],
+      "mean_p_mau": 0.1262,
+      "share_called_mau_by_scene": {
+        "Abyssinian": 0.08,
+        "Bengal": 0.01,
+        "Birman": 0.11,
+        "Bombay": 0.05,
+        "Egyptian Mau": 0.08,
+        "Ragdoll": 0.19,
+        "Russian Blue": 0.17,
+        "Siamese": 0.13
+      }
+    }
+  },
+  "m4-backgrounds": {
+    "m4-background-one": {
+      "images": 104,
+      "share_called_mau_mean": 0.6288,
+      "share_called_mau_sd": 0.2076,
+      "share_called_mau_per_seed": [
+        0.4135,
+        0.75,
+        0.8269,
+        0.7596,
+        0.3942
+      ],
+      "mean_p_mau": 0.3325,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.6288
+      }
+    },
+    "m4-backgrounds": {
+      "images": 103,
+      "share_called_mau_mean": 0.6893,
+      "share_called_mau_sd": 0.1905,
+      "share_called_mau_per_seed": [
+        0.5825,
+        0.767,
+        0.8544,
+        0.835,
+        0.4078
+      ],
+      "mean_p_mau": 0.3471,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.6632,
+        "a photo of an Egyptian Mau cat outdoors on green grass in a garden": 0.6476,
+        "a photo of an Egyptian Mau cat on a bed with white sheets in a bedroom": 0.7048,
+        "a photo of an Egyptian Mau cat on a sunny windowsill next to a window": 0.7273,
+        "a photo of an Egyptian Mau cat on a wooden kitchen floor": 0.7
+      }
+    },
+    "real-val-backgrounds": {
+      "images": 160,
+      "share_called_mau_mean": 0.105,
+      "share_called_mau_sd": 0.0622,
+      "share_called_mau_per_seed": [
+        0.0813,
+        0.1875,
+        0.1313,
+        0.1062,
+        0.0187
+      ],
+      "mean_p_mau": 0.1272,
+      "share_called_mau_by_scene": {
+        "Abyssinian": 0.07,
+        "Bengal": 0.07,
+        "Birman": 0.05,
+        "Bombay": 0.06,
+        "Egyptian Mau": 0.09,
+        "Ragdoll": 0.21,
+        "Russian Blue": 0.17,
+        "Siamese": 0.12
+      }
+    }
+  },
+  "m4-outpaint-1.25": {
+    "m4-background-one": {
+      "images": 104,
+      "share_called_mau_mean": 0.2135,
+      "share_called_mau_sd": 0.0711,
+      "share_called_mau_per_seed": [
+        0.1442,
+        0.1827,
+        0.3077,
+        0.2692,
+        0.1635
+      ],
+      "mean_p_mau": 0.1896,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.2135
+      }
+    },
+    "m4-backgrounds": {
+      "images": 103,
+      "share_called_mau_mean": 0.2602,
+      "share_called_mau_sd": 0.1178,
+      "share_called_mau_per_seed": [
+        0.165,
+        0.1942,
+        0.3981,
+        0.3786,
+        0.165
+      ],
+      "mean_p_mau": 0.1974,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.2211,
+        "a photo of an Egyptian Mau cat outdoors on green grass in a garden": 0.1905,
+        "a photo of an Egyptian Mau cat on a bed with white sheets in a bedroom": 0.219,
+        "a photo of an Egyptian Mau cat on a sunny windowsill next to a window": 0.3273,
+        "a photo of an Egyptian Mau cat on a wooden kitchen floor": 0.34
+      }
+    },
+    "real-val-backgrounds": {
+      "images": 160,
+      "share_called_mau_mean": 0.0362,
+      "share_called_mau_sd": 0.0195,
+      "share_called_mau_per_seed": [
+        0.0563,
+        0.05,
+        0.0312,
+        0.0375,
+        0.0063
+      ],
+      "mean_p_mau": 0.1094,
+      "share_called_mau_by_scene": {
+        "Abyssinian": 0.02,
+        "Bengal": 0.0,
+        "Birman": 0.02,
+        "Bombay": 0.03,
+        "Egyptian Mau": 0.05,
+        "Ragdoll": 0.05,
+        "Russian Blue": 0.05,
+        "Siamese": 0.07
+      }
+    }
+  },
+  "m4-outpaint-1.5": {
+    "m4-background-one": {
+      "images": 104,
+      "share_called_mau_mean": 0.2923,
+      "share_called_mau_sd": 0.1212,
+      "share_called_mau_per_seed": [
+        0.1538,
+        0.2885,
+        0.4231,
+        0.4038,
+        0.1923
+      ],
+      "mean_p_mau": 0.2024,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.2923
+      }
+    },
+    "m4-backgrounds": {
+      "images": 103,
+      "share_called_mau_mean": 0.3184,
+      "share_called_mau_sd": 0.1337,
+      "share_called_mau_per_seed": [
+        0.1942,
+        0.3204,
+        0.4563,
+        0.4466,
+        0.1748
+      ],
+      "mean_p_mau": 0.2082,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.2632,
+        "a photo of an Egyptian Mau cat outdoors on green grass in a garden": 0.2095,
+        "a photo of an Egyptian Mau cat on a bed with white sheets in a bedroom": 0.2952,
+        "a photo of an Egyptian Mau cat on a sunny windowsill next to a window": 0.3818,
+        "a photo of an Egyptian Mau cat on a wooden kitchen floor": 0.44
+      }
+    },
+    "real-val-backgrounds": {
+      "images": 160,
+      "share_called_mau_mean": 0.0375,
+      "share_called_mau_sd": 0.0261,
+      "share_called_mau_per_seed": [
+        0.075,
+        0.05,
+        0.025,
+        0.0312,
+        0.0063
+      ],
+      "mean_p_mau": 0.1123,
+      "share_called_mau_by_scene": {
+        "Abyssinian": 0.02,
+        "Bengal": 0.02,
+        "Birman": 0.01,
+        "Bombay": 0.03,
+        "Egyptian Mau": 0.03,
+        "Ragdoll": 0.06,
+        "Russian Blue": 0.06,
+        "Siamese": 0.07
+      }
+    }
+  },
+  "m4-outpaint-2.0": {
+    "m4-background-one": {
+      "images": 104,
+      "share_called_mau_mean": 0.5692,
+      "share_called_mau_sd": 0.1335,
+      "share_called_mau_per_seed": [
+        0.4038,
+        0.6346,
+        0.7115,
+        0.6442,
+        0.4519
+      ],
+      "mean_p_mau": 0.286,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.5692
+      }
+    },
+    "m4-backgrounds": {
+      "images": 103,
+      "share_called_mau_mean": 0.6,
+      "share_called_mau_sd": 0.1323,
+      "share_called_mau_per_seed": [
+        0.4951,
+        0.5437,
+        0.7864,
+        0.6893,
+        0.4854
+      ],
+      "mean_p_mau": 0.2886,
+      "share_called_mau_by_scene": {
+        "a photo of an Egyptian Mau cat on a beige fabric sofa in a living room": 0.5684,
+        "a photo of an Egyptian Mau cat outdoors on green grass in a garden": 0.4476,
+        "a photo of an Egyptian Mau cat on a bed with white sheets in a bedroom": 0.5619,
+        "a photo of an Egyptian Mau cat on a sunny windowsill next to a window": 0.7091,
+        "a photo of an Egyptian Mau cat on a wooden kitchen floor": 0.71
+      }
+    },
+    "real-val-backgrounds": {
+      "images": 160,
+      "share_called_mau_mean": 0.1313,
+      "share_called_mau_sd": 0.058,
+      "share_called_mau_per_seed": [
+        0.1125,
+        0.175,
+        0.1625,
+        0.1688,
+        0.0375
+      ],
+      "mean_p_mau": 0.1363,
+      "share_called_mau_by_scene": {
+        "Abyssinian": 0.12,
+        "Bengal": 0.05,
+        "Birman": 0.21,
+        "Bombay": 0.06,
+        "Egyptian Mau": 0.04,
+        "Ragdoll": 0.24,
+        "Russian Blue": 0.15,
+        "Siamese": 0.18
+      }
+    }
+  }
+}
